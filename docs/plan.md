@@ -174,6 +174,11 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 - 2026-12-06, Folder cleanup and repository root: Removed unused Vite starter assets, and re-initialised Git inside the project folder so package.json, src/, and docs/ sit at the repository root. Reason: the brief requires a fresh clone to run with npm install and npm run dev.
 
+- 2026-12-07, Duplicate item check: The add-item form rejects an item whose name already exists in the same category (case-insensitive). Reason: found while testing that the same item could be added twice; the starter generator already avoids duplicates, so the form follows the same rule.
+
+- 2026-12-07, Dashboard layout: The trip cards use a CSS grid (Box) instead of the MUI Grid component. Reason: the Grid API differs between MUI versions, and a plain grid gives the same 1/2/3-column responsive layout with less risk.
+
+- 2026-12-07, Helper folder: Small pure functions (validation, progress, grouping, date formatting) live in src/utils. Reason: keeps components focused on rendering and makes the logic easy to test and explain.
 
 12. Completion Evidence
 
