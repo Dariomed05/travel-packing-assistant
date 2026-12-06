@@ -13,14 +13,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import options from '../../data/tripOptions.json'
 import { getProgress } from '../../utils/tripProgress'
 import { countNights } from '../../services/packingGenerator'
-
-function formatDate(isoDate) {
-  return new Date(`${isoDate}T00:00:00`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
-}
+import { formatDate } from '../../utils/formatDate'
 
 export default function TripCard({ trip, onDelete }) {
   const { packed, total, percent } = getProgress(trip.items)
