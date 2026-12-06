@@ -1,4 +1,4 @@
-export function validateItem(values, existingItems = []) {
+export function validateItem(values, existingItems = [], ignoreId = null) {
   const errors = {}
   const name = values.name.trim()
 
@@ -7,6 +7,7 @@ export function validateItem(values, existingItems = []) {
   } else {
     const isDuplicate = existingItems.some(
       (item) =>
+        item.id !== ignoreId &&
         item.category === values.category &&
         item.name.trim().toLowerCase() === name.toLowerCase()
     )
