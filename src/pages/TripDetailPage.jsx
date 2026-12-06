@@ -68,7 +68,7 @@ export default function TripDetailPage() {
         </Typography>
       </Paper>
 
-      <AddItemForm onAdd={handleAdd} />
+      <AddItemForm onAdd={handleAdd} existingItems={trip.items} />
 
       {groups.length === 0 ? (
         <Alert severity="info">This trip has no items yet. Add your first item above.</Alert>
