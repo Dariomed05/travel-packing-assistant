@@ -1,7 +1,7 @@
 import { List, Paper, Typography } from '@mui/material'
 import PackingItemRow from './PackingItemRow'
 
-export default function PackingCategoryGroup({ category, items, onToggle }) {
+export default function PackingCategoryGroup({ category, items, onToggle, onEdit, onRemove }) {
   const packedCount = items.filter((item) => item.packed).length
 
   return (
@@ -14,7 +14,13 @@ export default function PackingCategoryGroup({ category, items, onToggle }) {
       </Typography>
       <List disablePadding>
         {items.map((item) => (
-          <PackingItemRow key={item.id} item={item} onToggle={onToggle} />
+          <PackingItemRow
+            key={item.id}
+            item={item}
+            onToggle={onToggle}
+            onEdit={onEdit}
+            onRemove={onRemove}
+          />
         ))}
       </List>
     </Paper>
