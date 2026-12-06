@@ -1,0 +1,52 @@
+{
+  "essentials": [
+    { "name": "Passport / ID", "category": "Documents", "quantity": 1 },
+    { "name": "Phone charger", "category": "Electronics", "quantity": 1 },
+    { "name": "Toothbrush and toothpaste", "category": "Toiletries", "quantity": 1 },
+    { "name": "Socks", "category": "Clothing", "perNight": 1, "extra": 1, "max": 10 },
+    { "name": "Underwear", "category": "Clothing", "perNight": 1, "extra": 1, "max": 10 },
+    { "name": "T-shirts", "category": "Clothing", "perNight": 1, "extra": 0, "max": 7 }
+  ],
+  "tripTypes": {
+    "city": [
+      { "name": "Comfortable walking shoes", "category": "Clothing", "quantity": 1 },
+      { "name": "Day backpack", "category": "Gear", "quantity": 1 }
+    ],
+    "beach": [
+      { "name": "Swimsuit", "category": "Clothing", "quantity": 2 },
+      { "name": "Sunscreen", "category": "Toiletries", "quantity": 1 },
+      { "name": "Beach towel", "category": "Gear", "quantity": 1 },
+      { "name": "Sunglasses", "category": "Accessories", "quantity": 1 }
+    ],
+    "business": [
+      { "name": "Laptop and charger", "category": "Electronics", "quantity": 1 },
+      { "name": "Business outfit", "category": "Clothing", "perNight": 1, "extra": 0, "max": 5 },
+      { "name": "Business cards", "category": "Documents", "quantity": 1 }
+    ],
+    "hiking": [
+      { "name": "Hiking boots", "category": "Clothing", "quantity": 1 },
+      { "name": "Rain jacket", "category": "Clothing", "quantity": 1 },
+      { "name": "Water bottle", "category": "Gear", "quantity": 1 },
+      { "name": "First aid kit", "category": "Health", "quantity": 1 }
+    ]
+  },
+  "activities": {
+    "swimming": [
+      { "name": "Swimsuit", "category": "Clothing", "quantity": 2 },
+      { "name": "Quick-dry towel", "category": "Gear", "quantity": 1 }
+    ],
+    "photography": [
+      { "name": "Camera", "category": "Electronics", "quantity": 1 },
+      { "name": "Spare battery", "category": "Electronics", "quantity": 1 }
+    ],
+    "sightseeing": [
+      { "name": "Portable power bank", "category": "Electronics", "quantity": 1 },
+      { "name": "Sunglasses", "category": "Accessories", "quantity": 1 }
+    ],
+    "camping": [
+      { "name": "Tent", "category": "Gear", "quantity": 1 },
+      { "name": "Sleeping bag", "category": "Gear", "quantity": 1 },
+      { "name": "Flashlight", "category": "Gear", "quantity": 1 }
+    ]
+  }
+}
