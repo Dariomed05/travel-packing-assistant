@@ -1,9 +1,75 @@
-import { Typography } from '@mui/material'
+import { Alert, Button, LinearProgress, Paper, Stack, Typography } from '@mui/material'
+import { Link as RouterLink, useParams } from 'react-router-dom'
+import PackingCategoryGroup from '../components/packing/PackingCategoryGroup'
+import useTrips from '../hooks/useTrips'
+import { formatDate } from '../utils/formatDate'
+import { groupByCategory } from '../utils/groupItems'
+import { getProgress } from '../utils/tripProgress'
 
 export default function TripDetailPage() {
+  const { tripId } = useParams()
+  const { trips, dispatch } = useTrips()
+  const trip = trips.find((candidate) => candidate.id === tripId)
+
+  if (!trip) {
+    return (
+      <Stack spacing={2} alignItems="flex-start">
+        <Typography variant="h4" component="h1">
+          Trip not found
+        </Typography>
+        <Alert severity="warning">
+          This trip does not exist. It may have been deleted.
+        </Alert>
+        <Button variant="contained" component={RouterLink} to="/">
+          Back to my trips
+        </Button>
+      </Stack>
+    )
+  }
+
+  const { packed, total, percent } = getProgress(trip.items)
+  const groups = groupByCategory(trip.items)
+
+  const handleToggle = (itemId) => {
+    dispatch({ type: 'TOGGLE_ITEM', tripId: trip.id, itemId })
+  }
+
   return (
-    <Typography variant="h4" component="h1">
-      Trip checklist
-    </Typography>
+    <Stack spacing={3}>
+      <Button component={RouterLink} to="/" sx={{ alignSelf: 'flex-start' }}>
+        ← Back to my trips
+      </Button>
+
+      <Paper sx={{ p: 3 }}>
+        <Typography variant="h4" component="h1">
+          {trip.destination}
+        </Typography>
+        <Typography color="text.secondary" sx={{ mb: 2 }}>
+          {formatDate(trip.startDate)} – {formatDate(trip.endDate)}
+        </Typography>
+        <LinearProgress
+          variant="determinate"
+          value={percent}
+          aria-label="Packing progress"
+          sx={{ height: 10, borderRadius: 5 }}
+        />
+        <Typography aria-live="polite" sx={{ mt: 1 }}>
+          {packed} of {total} packed ({percent}%)
+        </Typography>
+      </Paper>
+
+      {groups.length === 0 ? (
+        <Alert severity="info">This trip has no items yet.</Alert>
+      ) : (
+        groups.map((group) => (
+          <PackingCategoryGroup
+            key={group.category}
+            category={group.category}
+            items={group.items}
+            onToggle={handleToggle}
+          />
+        ))
+      )}
+    </Stack>
   )
 }
