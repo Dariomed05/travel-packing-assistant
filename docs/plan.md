@@ -180,6 +180,8 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 - 2026-12-07, Helper folder: Small pure functions (validation, progress, grouping, date formatting) live in src/utils. Reason: keeps components focused on rendering and makes the logic easy to test and explain.
 
+- 2026-12-07, Edit and remove items: Items are edited in a dialog and removed with an icon button, both with descriptive aria-labels. Reason: keeps the checklist compact and keyboard accessible; the reducer already supported UPDATE_ITEM and REMOVE_ITEM.
+
 12. Completion Evidence
 
 (Desktop and mobile screenshots plus plan vs. final comparison to be added upon completion.)
