@@ -1,7 +1,10 @@
-import { Alert, Button, LinearProgress, Paper, Stack, Typography } from '@mui/material'
+import { useState } from 'react'
+import { Alert, Button, LinearProgress, Paper, Snackbar, Stack, Typography } from '@mui/material'
 import { Link as RouterLink, useParams } from 'react-router-dom'
+import AddItemForm from '../components/packing/AddItemForm'
 import PackingCategoryGroup from '../components/packing/PackingCategoryGroup'
 import useTrips from '../hooks/useTrips'
+import { createItem } from '../services/packingGenerator'
 import { formatDate } from '../utils/formatDate'
 import { groupByCategory } from '../utils/groupItems'
 import { getProgress } from '../utils/tripProgress'
@@ -9,6 +12,7 @@ import { getProgress } from '../utils/tripProgress'
 export default function TripDetailPage() {
   const { tripId } = useParams()
   const { trips, dispatch } = useTrips()
+  const [message, setMessage] = useState('')
   const trip = trips.find((candidate) => candidate.id === tripId)
 
   if (!trip) {
@@ -32,6 +36,12 @@ export default function TripDetailPage() {
 
   const handleToggle = (itemId) => {
     dispatch({ type: 'TOGGLE_ITEM', tripId: trip.id, itemId })
+  }
+
+  const handleAdd = ({ name, quantity, category }) => {
+    const item = createItem({ name, quantity, category, source: 'user' })
+    dispatch({ type: 'ADD_ITEM', tripId: trip.id, item })
+    setMessage(`Added "${name}" to ${category}.`)
   }
 
   return (
@@ -58,8 +68,10 @@ export default function TripDetailPage() {
         </Typography>
       </Paper>
 
+      <AddItemForm onAdd={handleAdd} />
+
       {groups.length === 0 ? (
-        <Alert severity="info">This trip has no items yet.</Alert>
+        <Alert severity="info">This trip has no items yet. Add your first item above.</Alert>
       ) : (
         groups.map((group) => (
           <PackingCategoryGroup
@@ -70,6 +82,12 @@ export default function TripDetailPage() {
           />
         ))
       )}
+
+      <Snackbar open={Boolean(message)} autoHideDuration={3000} onClose={() => setMessage('')}>
+        <Alert severity="success" variant="filled" onClose={() => setMessage('')}>
+          {message}
+        </Alert>
+      </Snackbar>
     </Stack>
   )
 }
