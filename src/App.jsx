@@ -1,12 +1,12 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { ThemeProvider, CssBaseline, Typography } from '@mui/material';
-import { theme } from './theme/theme';
-import { TripsProvider } from './context/TripsContext';
-import Layout from './components/Layout';
-
-const HomePlaceholder = () => <Typography variant="h5">My Trips (în lucru)</Typography>;
-const NewTripPlaceholder = () => <Typography variant="h5">Create New Trip (în lucru)</Typography>;
-const TripDetailPlaceholder = () => <Typography variant="h5">Trip Checklist (în lucru)</Typography>;
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { ThemeProvider, CssBaseline } from '@mui/material'
+import { theme } from './theme/theme'
+import { TripsProvider } from './context/TripsContext'
+import Layout from './components/layout/Layout'
+import DashboardPage from './pages/DashboardPage'
+import NewTripPage from './pages/NewTripPage'
+import TripDetailPage from './pages/TripDetailPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
   return (
@@ -16,14 +16,14 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Layout />}>
-              <Route index element={<HomePlaceholder />} />
-              <Route path="trips/new" element={<NewTripPlaceholder />} />
-              <Route path="trips/:id" element={<TripDetailPlaceholder />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route index element={<DashboardPage />} />
+              <Route path="trips/new" element={<NewTripPage />} />
+              <Route path="trips/:tripId" element={<TripDetailPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
         </BrowserRouter>
       </TripsProvider>
     </ThemeProvider>
-  );
+  )
 }
