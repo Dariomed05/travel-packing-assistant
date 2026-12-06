@@ -1,0 +1,14 @@
+{
+  "tripTypes": [
+    { "value": "city", "label": "City break" },
+    { "value": "beach", "label": "Beach" },
+    { "value": "business", "label": "Business" },
+    { "value": "hiking", "label": "Hiking" }
+  ],
+  "activities": [
+    { "value": "swimming", "label": "Swimming" },
+    { "value": "photography", "label": "Photography" },
+    { "value": "sightseeing", "label": "Sightseeing" },
+    { "value": "camping", "label": "Camping" }
+  ]
+}
