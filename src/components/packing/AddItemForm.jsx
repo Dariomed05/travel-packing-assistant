@@ -5,12 +5,12 @@ import { validateItem } from '../../utils/validateItem'
 
 const emptyValues = { name: '', quantity: '1', category: 'Clothing' }
 
-export default function AddItemForm({ onAdd }) {
+export default function AddItemForm({ onAdd, existingItems }) {
   const [values, setValues] = useState(emptyValues)
   const [touched, setTouched] = useState({})
   const nameInputRef = useRef(null)
 
-  const errors = validateItem(values)
+  const errors = validateItem(values, existingItems)
   const showError = (field) => Boolean(touched[field] && errors[field])
 
   const handleChange = (event) => {
