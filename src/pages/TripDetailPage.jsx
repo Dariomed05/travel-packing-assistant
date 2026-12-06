@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Alert, Button, LinearProgress, Paper, Snackbar, Stack, Typography } from '@mui/material'
 import { Link as RouterLink, useParams } from 'react-router-dom'
 import AddItemForm from '../components/packing/AddItemForm'
+import EditItemDialog from '../components/packing/EditItemDialog'
 import PackingCategoryGroup from '../components/packing/PackingCategoryGroup'
 import useTrips from '../hooks/useTrips'
 import { createItem } from '../services/packingGenerator'
@@ -13,6 +14,7 @@ export default function TripDetailPage() {
   const { tripId } = useParams()
   const { trips, dispatch } = useTrips()
   const [message, setMessage] = useState('')
+  const [editingItem, setEditingItem] = useState(null)
   const trip = trips.find((candidate) => candidate.id === tripId)
 
   if (!trip) {
@@ -42,6 +44,17 @@ export default function TripDetailPage() {
     const item = createItem({ name, quantity, category, source: 'user' })
     dispatch({ type: 'ADD_ITEM', tripId: trip.id, item })
     setMessage(`Added "${name}" to ${category}.`)
+  }
+
+  const handleSave = (changes) => {
+    dispatch({ type: 'UPDATE_ITEM', tripId: trip.id, itemId: editingItem.id, changes })
+    setMessage(`Updated "${changes.name}".`)
+    setEditingItem(null)
+  }
+
+  const handleRemove = (item) => {
+    dispatch({ type: 'REMOVE_ITEM', tripId: trip.id, itemId: item.id })
+    setMessage(`Removed "${item.name}".`)
   }
 
   return (
@@ -79,8 +92,20 @@ export default function TripDetailPage() {
             category={group.category}
             items={group.items}
             onToggle={handleToggle}
+            onEdit={setEditingItem}
+            onRemove={handleRemove}
           />
         ))
+      )}
+
+      {editingItem && (
+        <EditItemDialog
+          key={editingItem.id}
+          item={editingItem}
+          existingItems={trip.items}
+          onSave={handleSave}
+          onClose={() => setEditingItem(null)}
+        />
       )}
 
       <Snackbar open={Boolean(message)} autoHideDuration={3000} onClose={() => setMessage('')}>
