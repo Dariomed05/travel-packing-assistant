@@ -1,8 +1,18 @@
-export function validateItem(values) {
+export function validateItem(values, existingItems = []) {
   const errors = {}
+  const name = values.name.trim()
 
-  if (values.name.trim().length === 0) {
+  if (name.length === 0) {
     errors.name = 'Enter an item name.'
+  } else {
+    const isDuplicate = existingItems.some(
+      (item) =>
+        item.category === values.category &&
+        item.name.trim().toLowerCase() === name.toLowerCase()
+    )
+    if (isDuplicate) {
+      errors.name = `"${name}" is already in ${values.category}.`
+    }
   }
 
   const quantity = Number(values.quantity)
