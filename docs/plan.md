@@ -182,15 +182,7 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 - 2026-12-07, Edit and remove items: Items are edited in a dialog and removed with an icon button, both with descriptive aria-labels. Reason: keeps the checklist compact and keyboard accessible; the reducer already supported UPDATE_ITEM and REMOVE_ITEM.
 
-- 2026-12-07, Duplicate item check: The add-item form rejects an item whose name already exists in the same category (case-insensitive). Reason: found while testing that the same item could be added twice; the starter generator already avoids duplicates, so the form follows the same rule.
-
-- 2026-12-07, Dashboard layout: The trip cards use a CSS grid (Box) instead of the MUI Grid component. Reason: the Grid API differs between MUI versions, and a plain grid gives the same 1/2/3-column responsive layout with less risk.
-
-- 2026-12-07, Helper folder: Small pure functions (validation, progress, grouping, date formatting) live in src/utils. Reason: keeps components focused on rendering and makes the logic easy to test and explain.
-
-- 2026-12-07, Edit and remove items: Items are edited in a dialog and removed with an icon button, both with descriptive aria-labels. Reason: keeps the checklist compact and keyboard accessible; the reducer already supported UPDATE_ITEM and REMOVE_ITEM.
-
-- 2026-12-07, Weather forecast window: The forecast is requested for 16 days from today and filtered to the trip dates. Reason: Open-Meteo only forecasts up to 16 days ahead, so requesting exact trip dates far in the future would fail. Trips outside that window show an informational message instead of an error.
+- 2026-12-07, Weather forecast window: The forecast is requested for 16 days from today and filtered to the trip dates. Reason: Open-Meteo only forecasts up to 16 days ahead, so requesting exact trip dates far in the future would fail. Trips outside that window show an informational message instead of an error. This replaces the 7-day forecast mentioned in section 6.
 
 - 2026-12-07, Extra weather state: The weather panel has an additional "no forecast available for these dates" state besides idle, loading, success and error. Reason: a trip that is too far in the future is not an error, and the user should be told why nothing is shown.
 
@@ -199,6 +191,10 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 - 2026-12-07, Weather suggestions: Suggested items come from rules in src/data/weatherRules.json (rain, cold, hot) compared with the forecast, and are added only when the user presses Add. Items already on the list are not suggested again, and added items are marked source "weather". Reason: keeps the user in control of the final list, and keeps the rules in data rather than code.
 
 - 2026-12-07, Accessibility and layout pass: Added a skip-to-content link, a two-column trip layout from the medium breakpoint (checklist on the left, weather and notes on the right), and made the add-item fields wrap on narrow screens. Reason: keyboard users can bypass the navigation, the desktop layout follows the interface plan, and the form stays usable in the narrower column and on phones.
+
+- 2026-12-07, Trip notes on the detail page: The trip page shows the notes entered in the form, only when notes exist. Reason: the notes were collected but not displayed anywhere, so the field had no visible effect.
+
+- 2026-12-07, Page titles: A usePageTitle hook sets a descriptive document title on every route (the trip page uses the destination). Reason: screen reader users and browser tabs need a title that changes with the page; the hook is small and reusable.
 
 12. Completion Evidence
 
