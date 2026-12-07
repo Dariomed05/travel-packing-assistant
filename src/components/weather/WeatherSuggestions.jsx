@@ -3,7 +3,7 @@ import { Box, Button, List, ListItem, ListItemText, Typography } from '@mui/mate
 export default function WeatherSuggestions({ suggestions, onAdd }) {
   if (suggestions.length === 0) {
     return (
-      <Typography color="text.secondary">
+      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
         No more weather-based suggestions. Your list already covers this forecast.
       </Typography>
     )
@@ -16,7 +16,7 @@ export default function WeatherSuggestions({ suggestions, onAdd }) {
       </Typography>
       {suggestions.map((group) => (
         <Box key={group.id} sx={{ mb: 2 }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             {group.reason}
           </Typography>
           <List dense disablePadding>

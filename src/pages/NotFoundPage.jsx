@@ -6,7 +6,7 @@ export default function NotFoundPage() {
   usePageTitle('Page not found')
 
   return (
-    <Stack spacing={2} alignItems="flex-start">
+    <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
       <Typography variant="h4" component="h1">
         Page not found
       </Typography>

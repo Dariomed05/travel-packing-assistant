@@ -23,7 +23,7 @@ export default function TripDetailPage() {
 
   if (!trip) {
     return (
-      <Stack spacing={2} alignItems="flex-start">
+      <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
         <Typography variant="h4" component="h1">
           Trip not found
         </Typography>
@@ -77,7 +77,7 @@ export default function TripDetailPage() {
         <Typography variant="h4" component="h1">
           {trip.destination}
         </Typography>
-        <Typography color="text.secondary" sx={{ mb: 2 }}>
+        <Typography sx={{ color: 'text.secondary', mb: 2 }}>
           {formatDate(trip.startDate)} – {formatDate(trip.endDate)}
         </Typography>
         <LinearProgress

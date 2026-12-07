@@ -32,7 +32,7 @@ export default function TripCard({ trip, onDelete }) {
           <Typography variant="h5" component="h2" gutterBottom>
             {trip.destination}
           </Typography>
-          <Typography color="text.secondary" gutterBottom>
+          <Typography gutterBottom sx={{ color: 'text.secondary' }}>
             {formatDate(trip.startDate)} – {formatDate(trip.endDate)} ({nights}{' '}
             {nights === 1 ? 'night' : 'nights'})
           </Typography>

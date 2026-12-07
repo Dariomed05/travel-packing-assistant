@@ -34,9 +34,7 @@ export default function DashboardPage() {
     <>
       <Stack
         direction="row"
-        justifyContent="space-between"
-        alignItems="center"
-        sx={{ mb: 3 }}
+        sx={{ mb: 3, justifyContent: 'space-between', alignItems: 'center' }}
       >
         <Typography variant="h4" component="h1">
           My trips
@@ -51,7 +49,7 @@ export default function DashboardPage() {
           <Typography variant="h6" component="h2" gutterBottom>
             No trips yet
           </Typography>
-          <Typography color="text.secondary" sx={{ mb: 2 }}>
+          <Typography sx={{ color: 'text.secondary', mb: 2 }}>
             Create your first trip and get a starter packing list.
           </Typography>
           <Button variant="contained" component={RouterLink} to="/trips/new">

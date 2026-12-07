@@ -8,7 +8,7 @@ export default function PackingCategoryGroup({ category, items, onToggle, onEdit
     <Paper component="section" sx={{ p: 2 }}>
       <Typography variant="h6" component="h2">
         {category}{' '}
-        <Typography component="span" color="text.secondary">
+        <Typography component="span" sx={{ color: 'text.secondary' }}>
           ({packedCount}/{items.length})
         </Typography>
       </Typography>

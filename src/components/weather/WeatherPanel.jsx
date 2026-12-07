@@ -38,8 +38,8 @@ export default function WeatherPanel({ trip, existingItems, onAddItem }) {
 
       <Box aria-live="polite">
         {status === 'idle' && (
-          <Stack spacing={2} alignItems="flex-start">
-            <Typography color="text.secondary">
+          <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
               Check the forecast for {trip.destination} (optional).
             </Typography>
             <Button variant="contained" onClick={handleLoad}>
@@ -49,14 +49,14 @@ export default function WeatherPanel({ trip, existingItems, onAddItem }) {
         )}
 
         {status === 'loading' && (
-          <Stack direction="row" spacing={2} alignItems="center" role="status">
+          <Stack direction="row" spacing={2} role="status" sx={{ alignItems: 'center' }}>
             <CircularProgress size={24} />
             <Typography>Loading forecast…</Typography>
           </Stack>
         )}
 
         {status === 'error' && (
-          <Stack spacing={2} alignItems="flex-start">
+          <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
             <Alert severity="error">{error}</Alert>
             <Button variant="outlined" onClick={handleLoad}>
               Try again
@@ -65,7 +65,7 @@ export default function WeatherPanel({ trip, existingItems, onAddItem }) {
         )}
 
         {status === 'success' && data.days.length === 0 && (
-          <Stack spacing={2} alignItems="flex-start">
+          <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
             <Alert severity="info">
               No forecast is available for these dates yet. Forecasts only cover the
               next 16 days.
