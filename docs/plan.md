@@ -198,6 +198,8 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 - 2026-12-07, Weather suggestions: Suggested items come from rules in src/data/weatherRules.json (rain, cold, hot) compared with the forecast, and are added only when the user presses Add. Items already on the list are not suggested again, and added items are marked source "weather". Reason: keeps the user in control of the final list, and keeps the rules in data rather than code.
 
+- 2026-12-07, Accessibility and layout pass: Added a skip-to-content link, a two-column trip layout from the medium breakpoint (checklist on the left, weather and notes on the right), and made the add-item fields wrap on narrow screens. Reason: keyboard users can bypass the navigation, the desktop layout follows the interface plan, and the form stays usable in the narrower column and on phones.
+
 12. Completion Evidence
 
 (Desktop and mobile screenshots plus plan vs. final comparison to be added upon completion.)
