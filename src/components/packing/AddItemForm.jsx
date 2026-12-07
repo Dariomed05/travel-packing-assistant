@@ -99,3 +99,4 @@ export default function AddItemForm({ onAdd, existingItems }) {
       </Box>
     </Paper>
   )
+}
