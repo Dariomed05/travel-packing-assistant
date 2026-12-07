@@ -204,4 +204,60 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 12. Completion Evidence
 
-(Desktop and mobile screenshots plus plan vs. final comparison to be added upon completion.)
+Screenshots were taken of the finished application at a phone width (about 375–400 px) and a desktop width (1920 px), after the viewport meta tag was added (see section 11). They are stored in docs/screenshots/.
+
+Screen 1. Dashboard, empty state (/)
+
+| Mobile | Desktop |
+|---|---|
+| ![Mobile dashboard, empty state](screenshots/m1.png) | ![Desktop dashboard, empty state](screenshots/pc1.png) |
+
+With no saved trips, the dashboard shows the "No trips yet" message and a "Create a trip" button, as described in the user journey. On mobile the card spans the full width and the text wraps over two lines. On desktop the content sits in a centred container with a maximum width, and the message fits on one line. The "New trip" action is available in both the app bar and the page header in both layouts.
+
+Screen 2. Create trip, valid input and validation errors (/trips/new)
+
+| Mobile, filled | Mobile, errors | Desktop, errors |
+|---|---|---|
+| ![Mobile form filled](screenshots/m2.png) | ![Mobile form errors](screenshots/m4.png) | ![Desktop form errors](screenshots/pc2.png) |
+
+The form uses controlled inputs with helper text. Submitting an empty form shows an inline error under every required field (destination, start date, end date, trip type) and marks each field red. The activity chips and the live notes counter (0/300) are visible in both layouts. On mobile all fields are stacked in one column. On desktop the start and end dates sit side by side, so the form is shorter and fits on one screen. This matches the planned centred card.
+
+Screen 3. Dashboard with saved trips (/)
+
+| Mobile | Desktop |
+|---|---|
+| ![Mobile trips list](screenshots/m5.png) | ![Desktop trips list](screenshots/pc5.png) |
+
+Each TripCard shows the destination, dates with the number of nights, a trip type chip, and a progress bar with derived text such as "4 of 8 packed (50%)". On mobile the cards are stacked in one column. On desktop they use the multi-column grid, so several trips are visible side by side. The progress values are calculated from trip.items and are not stored.
+
+Screen 4. Trip detail, checklist and weather (/trips/:tripId)
+
+| Mobile | Desktop |
+|---|---|
+| ![Mobile trip detail](screenshots/m3.png) | ![Desktop trip detail](screenshots/pc3.png) |
+
+| Desktop weather panel (close-up) |
+|---|
+| ![Weather panel](screenshots/pc4.png) |
+
+The detail page shows the destination, dates and overall progress, the "Add an item" form, the checklist grouped by category with per-category counts (for example "Clothing (0/4)"), and the weather panel. Each item has a checkbox, a quantity badge, and edit and delete icon buttons. The weather panel shows the forecast table (min, max, rain), a Refresh button, and suggested items grouped by reason (rain, low temperatures), each with an Add button.
+
+- Mobile: single column. The add-item fields wrap onto two rows, and the weather panel appears below the checklist.
+- Desktop: two columns from the medium breakpoint, with the checklist and add-item form on the left and the weather panel on the right. The add-item form fits on one row.
+
+Plan versus final result
+
+| Area | Planned | Final result |
+|---|---|---|
+| Routes | /, /trips/new, /trips/:tripId, * | Implemented as planned; an unknown trip id also shows an in-page "Trip not found" message |
+| Dashboard layout | 2–3 column grid on desktop, 1 column on mobile | Implemented with a CSS grid instead of the MUI Grid component |
+| Create trip | Centred card, validation, activity chips | Implemented; notes limited to 300 characters with a counter; dates side by side on desktop |
+| Trip detail layout | Two columns on desktop, stacked on mobile | Implemented from the medium breakpoint |
+| Packing list | Grouped, editable, checkable items | Implemented; items are edited in a dialog and removed with an icon button |
+| Progress | Derived percentage | Shown on cards and on the detail page, not stored |
+| Weather | Forecast and one-click suggestions | Implemented; forecast window is 16 days instead of 7, with an extra "no forecast available" state |
+| Accessibility | Landmarks, labels, contrast, keyboard use | Implemented, plus a skip link, page titles and a darker theme palette after a Lighthouse audit |
+| Optional features | Status filter, uncheck all | Not implemented |
+
+The finished application follows the original plan closely. The differences are recorded with reasons in section 11. The main visible ones are the longer weather window, the dialog for editing items, the 300-character notes limit, and the two optional features that were left out.
+
