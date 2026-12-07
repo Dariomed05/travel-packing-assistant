@@ -245,6 +245,29 @@ The detail page shows the destination, dates and overall progress, the "Add an i
 - Mobile: single column. The add-item fields wrap onto two rows, and the weather panel appears below the checklist.
 - Desktop: two columns from the medium breakpoint, with the checklist and add-item form on the left and the weather panel on the right. The add-item form fits on one row.
 
+Screen 5. Weather panel states and trip notes (/trips/:tripId)
+
+| State | Mobile | Desktop |
+|---|---|---|
+| Idle, with notes | ![Mobile idle weather](screenshots/m9.png) | ![Desktop idle weather](screenshots/pc9.png) |
+| Error (destination not found) | ![Mobile weather error](screenshots/m6.png) | ![Desktop weather error](screenshots/pc6.png) |
+| No forecast for these dates | ![Mobile no forecast](screenshots/m7.png) | ![Desktop no forecast](screenshots/pc7.png) |
+
+The weather panel is optional and starts in the idle state: it shows a short prompt and a "Check weather" button, so no request is made until the user asks for one (Screen 4 shows the success state after the forecast has loaded). Two other states were checked on purpose:
+
+- Error: for a destination that cannot be geocoded ("Illhhaaaa"), the panel shows a red alert with a clear message ("Try a different spelling or a nearby city") and a "Try again" button. The packing list stays fully usable.
+- No forecast available: for a trip further than 16 days ahead (Amsterdam, April–November 2027), the panel shows an informational (blue) message instead of an error, with a "Check again" button. This is the extra state described in section 11.
+
+The idle screenshots also show the trip notes. When a trip has notes, a "Notes" card appears below the weather panel on desktop and at the end of the page on mobile. On desktop, the weather and notes cards share the right-hand column, as planned in the interface plan.
+
+Screen 6. Trip not found (/trips/:tripId with an unknown id)
+
+| Mobile | Desktop |
+|---|---|
+| ![Mobile trip not found](screenshots/m8.png) | ![Desktop trip not found](screenshots/pc8.png) |
+
+Opening a trip id that does not exist shows an in-page "Trip not found" message with a warning alert and a "Back to my trips" button, so the user is never left on a blank page. This covers the second route test in the testing plan (/trips/invalid-id).
+
 Plan versus final result
 
 | Area | Planned | Final result |
@@ -255,9 +278,8 @@ Plan versus final result
 | Trip detail layout | Two columns on desktop, stacked on mobile | Implemented from the medium breakpoint |
 | Packing list | Grouped, editable, checkable items | Implemented; items are edited in a dialog and removed with an icon button |
 | Progress | Derived percentage | Shown on cards and on the detail page, not stored |
-| Weather | Forecast and one-click suggestions | Implemented; forecast window is 16 days instead of 7, with an extra "no forecast available" state |
+| Weather | Forecast and one-click suggestions | Implemented; forecast window is 16 days instead of 7, with idle, success, error and "no forecast available" states shown in the screenshots |
 | Accessibility | Landmarks, labels, contrast, keyboard use | Implemented, plus a skip link, page titles and a darker theme palette after a Lighthouse audit |
 | Optional features | Status filter, uncheck all | Not implemented |
 
 The finished application follows the original plan closely. The differences are recorded with reasons in section 11. The main visible ones are the longer weather window, the dialog for editing items, the 300-character notes limit, and the two optional features that were left out.
-
