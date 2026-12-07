@@ -196,6 +196,8 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 - 2026-12-07, Weather code location: Open-Meteo requests live in src/services/weatherService.js and the request state in the useWeatherForecast hook. Reason: keeps API code out of presentation components, as the brief recommends.
 
+- 2026-12-07, Weather suggestions: Suggested items come from rules in src/data/weatherRules.json (rain, cold, hot) compared with the forecast, and are added only when the user presses Add. Items already on the list are not suggested again, and added items are marked source "weather". Reason: keeps the user in control of the final list, and keeps the rules in data rather than code.
+
 12. Completion Evidence
 
 (Desktop and mobile screenshots plus plan vs. final comparison to be added upon completion.)
