@@ -200,6 +200,8 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 - 2026-12-07, Optional features not implemented: Filtering the checklist by packed status and the "uncheck all" action were not built. Reason: the must-have features, accessibility and verification were prioritised; the main user journey does not depend on them.
 
+- 2026-12-07, Viewport meta tag: Added <meta name="viewport" content="width=device-width, initial-scale=1.0"> to index.html. Reason: while capturing mobile screenshots the pages were rendered as a scaled-down desktop layout, because the tag was missing; without it the responsive breakpoints do not apply on phones.
+
 12. Completion Evidence
 
 (Desktop and mobile screenshots plus plan vs. final comparison to be added upon completion.)
