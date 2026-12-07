@@ -16,8 +16,10 @@ import {
 import { Link as RouterLink } from 'react-router-dom'
 import TripCard from '../components/trips/TripCard'
 import useTrips from '../hooks/useTrips'
+import usePageTitle from '../hooks/usePageTitle'
 
 export default function DashboardPage() {
+  usePageTitle('My trips')
   const { trips, dispatch } = useTrips()
   const [tripToDelete, setTripToDelete] = useState(null)
   const [message, setMessage] = useState('')
