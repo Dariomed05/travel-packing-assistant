@@ -182,6 +182,20 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 - 2026-12-07, Edit and remove items: Items are edited in a dialog and removed with an icon button, both with descriptive aria-labels. Reason: keeps the checklist compact and keyboard accessible; the reducer already supported UPDATE_ITEM and REMOVE_ITEM.
 
+- 2026-12-07, Duplicate item check: The add-item form rejects an item whose name already exists in the same category (case-insensitive). Reason: found while testing that the same item could be added twice; the starter generator already avoids duplicates, so the form follows the same rule.
+
+- 2026-12-07, Dashboard layout: The trip cards use a CSS grid (Box) instead of the MUI Grid component. Reason: the Grid API differs between MUI versions, and a plain grid gives the same 1/2/3-column responsive layout with less risk.
+
+- 2026-12-07, Helper folder: Small pure functions (validation, progress, grouping, date formatting) live in src/utils. Reason: keeps components focused on rendering and makes the logic easy to test and explain.
+
+- 2026-12-07, Edit and remove items: Items are edited in a dialog and removed with an icon button, both with descriptive aria-labels. Reason: keeps the checklist compact and keyboard accessible; the reducer already supported UPDATE_ITEM and REMOVE_ITEM.
+
+- 2026-12-07, Weather forecast window: The forecast is requested for 16 days from today and filtered to the trip dates. Reason: Open-Meteo only forecasts up to 16 days ahead, so requesting exact trip dates far in the future would fail. Trips outside that window show an informational message instead of an error.
+
+- 2026-12-07, Extra weather state: The weather panel has an additional "no forecast available for these dates" state besides idle, loading, success and error. Reason: a trip that is too far in the future is not an error, and the user should be told why nothing is shown.
+
+- 2026-12-07, Weather code location: Open-Meteo requests live in src/services/weatherService.js and the request state in the useWeatherForecast hook. Reason: keeps API code out of presentation components, as the brief recommends.
+
 12. Completion Evidence
 
 (Desktop and mobile screenshots plus plan vs. final comparison to be added upon completion.)
