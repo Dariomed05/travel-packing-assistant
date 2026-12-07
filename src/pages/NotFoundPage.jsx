@@ -1,7 +1,10 @@
 import { Typography, Button, Stack } from '@mui/material'
 import { Link as RouterLink } from 'react-router-dom'
+import usePageTitle from '../hooks/usePageTitle'
 
 export default function NotFoundPage() {
+  usePageTitle('Page not found')
+
   return (
     <Stack spacing={2} alignItems="flex-start">
       <Typography variant="h4" component="h1">
