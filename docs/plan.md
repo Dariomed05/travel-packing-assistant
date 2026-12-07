@@ -198,6 +198,8 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 - 2026-12-07, Theme contrast fix: The primary colour was darkened from #1976d2 to #1565c0 and the secondary from #00897b to #00695c. Reason: a Lighthouse accessibility audit reported low contrast for text buttons on the page background; darker colours meet the 4.5:1 ratio.
 
+- 2026-12-07, Optional features not implemented: Filtering the checklist by packed status and the "uncheck all" action were not built. Reason: the must-have features, accessibility and verification were prioritised; the main user journey does not depend on them.
+
 12. Completion Evidence
 
 (Desktop and mobile screenshots plus plan vs. final comparison to be added upon completion.)
