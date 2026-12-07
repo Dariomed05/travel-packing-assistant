@@ -1,0 +1,37 @@
+[
+  {
+    "id": "rain",
+    "metric": "maxRain",
+    "operator": "gte",
+    "threshold": 1,
+    "reason": "Rain is expected during your trip",
+    "items": [
+      { "name": "Umbrella", "category": "Accessories", "quantity": 1 },
+      { "name": "Rain jacket", "category": "Clothing", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "cold",
+    "metric": "minTemp",
+    "operator": "lte",
+    "threshold": 5,
+    "reason": "Low temperatures expected (5°C or below)",
+    "items": [
+      { "name": "Warm jacket", "category": "Clothing", "quantity": 1 },
+      { "name": "Gloves", "category": "Accessories", "quantity": 1 },
+      { "name": "Warm hat", "category": "Accessories", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "hot",
+    "metric": "maxTemp",
+    "operator": "gte",
+    "threshold": 25,
+    "reason": "Hot weather expected (25°C or above)",
+    "items": [
+      { "name": "Sunscreen", "category": "Toiletries", "quantity": 1 },
+      { "name": "Sun hat", "category": "Accessories", "quantity": 1 },
+      { "name": "Sunglasses", "category": "Accessories", "quantity": 1 }
+    ]
+  }
+]
