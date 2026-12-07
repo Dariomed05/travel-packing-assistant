@@ -2,9 +2,11 @@ import { Paper, Typography } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
 import TripForm from '../components/trips/TripForm'
 import useTrips from '../hooks/useTrips'
+import usePageTitle from '../hooks/usePageTitle'
 import { generateStarterList } from '../services/packingGenerator'
 
 export default function NewTripPage() {
+  usePageTitle('New trip')
   const { dispatch } = useTrips()
   const navigate = useNavigate()
 
