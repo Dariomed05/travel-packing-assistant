@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Alert, Button, LinearProgress, Paper, Snackbar, Stack, Typography } from '@mui/material'
+import { Alert, Box, Button, LinearProgress, Paper, Snackbar, Stack, Typography } from '@mui/material'
 import { Link as RouterLink, useParams } from 'react-router-dom'
 import AddItemForm from '../components/packing/AddItemForm'
 import EditItemDialog from '../components/packing/EditItemDialog'
@@ -88,29 +88,51 @@ export default function TripDetailPage() {
         </Typography>
       </Paper>
 
-      <WeatherPanel
-        key={trip.id}
-        trip={trip}
-        existingItems={trip.items}
-        onAddItem={handleAddSuggestion}
-      />
+      <Box
+        sx={{
+          display: 'grid',
+          gap: 3,
+          alignItems: 'start',
+          gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 2fr) minmax(0, 1fr)' },
+        }}
+      >
+        <Stack spacing={3}>
+          <AddItemForm onAdd={handleAdd} existingItems={trip.items} />
 
-      <AddItemForm onAdd={handleAdd} existingItems={trip.items} />
+          {groups.length === 0 ? (
+            <Alert severity="info">This trip has no items yet. Add your first item above.</Alert>
+          ) : (
+            groups.map((group) => (
+              <PackingCategoryGroup
+                key={group.category}
+                category={group.category}
+                items={group.items}
+                onToggle={handleToggle}
+                onEdit={setEditingItem}
+                onRemove={handleRemove}
+              />
+            ))
+          )}
+        </Stack>
 
-      {groups.length === 0 ? (
-        <Alert severity="info">This trip has no items yet. Add your first item above.</Alert>
-      ) : (
-        groups.map((group) => (
-          <PackingCategoryGroup
-            key={group.category}
-            category={group.category}
-            items={group.items}
-            onToggle={handleToggle}
-            onEdit={setEditingItem}
-            onRemove={handleRemove}
+        <Stack spacing={3}>
+          <WeatherPanel
+            key={trip.id}
+            trip={trip}
+            existingItems={trip.items}
+            onAddItem={handleAddSuggestion}
           />
-        ))
-      )}
+
+          {trip.notes && (
+            <Paper component="section" aria-labelledby="notes-title" sx={{ p: 3 }}>
+              <Typography variant="h6" component="h2" id="notes-title" gutterBottom>
+                Notes
+              </Typography>
+              <Typography sx={{ whiteSpace: 'pre-wrap' }}>{trip.notes}</Typography>
+            </Paper>
+          )}
+        </Stack>
+      </Box>
 
       {editingItem && (
         <EditItemDialog
