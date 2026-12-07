@@ -47,6 +47,12 @@ export default function TripDetailPage() {
     setMessage(`Added "${name}" to ${category}.`)
   }
 
+  const handleAddSuggestion = ({ name, quantity, category }) => {
+    const item = createItem({ name, quantity, category, source: 'weather' })
+    dispatch({ type: 'ADD_ITEM', tripId: trip.id, item })
+    setMessage(`Added "${name}" from the weather suggestions.`)
+  }
+
   const handleSave = (changes) => {
     dispatch({ type: 'UPDATE_ITEM', tripId: trip.id, itemId: editingItem.id, changes })
     setMessage(`Updated "${changes.name}".`)
@@ -82,7 +88,12 @@ export default function TripDetailPage() {
         </Typography>
       </Paper>
 
-      <WeatherPanel key={trip.id} trip={trip} />
+      <WeatherPanel
+        key={trip.id}
+        trip={trip}
+        existingItems={trip.items}
+        onAddItem={handleAddSuggestion}
+      />
 
       <AddItemForm onAdd={handleAdd} existingItems={trip.items} />
 
