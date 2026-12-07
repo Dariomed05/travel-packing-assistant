@@ -3,6 +3,7 @@ import {
   Box,
   Button,
   CircularProgress,
+  Divider,
   Paper,
   Stack,
   Table,
@@ -15,8 +16,10 @@ import {
 } from '@mui/material'
 import useWeatherForecast from '../../hooks/useWeatherForecast'
 import { formatDate } from '../../utils/formatDate'
+import { getWeatherSuggestions } from '../../utils/weatherSuggestions'
+import WeatherSuggestions from './WeatherSuggestions'
 
-export default function WeatherPanel({ trip }) {
+export default function WeatherPanel({ trip, existingItems, onAddItem }) {
   const { status, data, error, load } = useWeatherForecast()
 
   const handleLoad = () => {
@@ -104,6 +107,13 @@ export default function WeatherPanel({ trip }) {
             <Button variant="outlined" onClick={handleLoad} sx={{ alignSelf: 'flex-start' }}>
               Refresh
             </Button>
+
+            <Divider />
+
+            <WeatherSuggestions
+              suggestions={getWeatherSuggestions(data.days, existingItems)}
+              onAdd={onAddItem}
+            />
           </Stack>
         )}
       </Box>
