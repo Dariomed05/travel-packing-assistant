@@ -4,6 +4,7 @@ import { Link as RouterLink, useParams } from 'react-router-dom'
 import AddItemForm from '../components/packing/AddItemForm'
 import EditItemDialog from '../components/packing/EditItemDialog'
 import PackingCategoryGroup from '../components/packing/PackingCategoryGroup'
+import WeatherPanel from '../components/weather/WeatherPanel'
 import useTrips from '../hooks/useTrips'
 import { createItem } from '../services/packingGenerator'
 import { formatDate } from '../utils/formatDate'
@@ -80,6 +81,8 @@ export default function TripDetailPage() {
           {packed} of {total} packed ({percent}%)
         </Typography>
       </Paper>
+
+      <WeatherPanel key={trip.id} trip={trip} />
 
       <AddItemForm onAdd={handleAdd} existingItems={trip.items} />
 
