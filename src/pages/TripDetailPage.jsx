@@ -6,6 +6,7 @@ import EditItemDialog from '../components/packing/EditItemDialog'
 import PackingCategoryGroup from '../components/packing/PackingCategoryGroup'
 import WeatherPanel from '../components/weather/WeatherPanel'
 import useTrips from '../hooks/useTrips'
+import usePageTitle from '../hooks/usePageTitle'
 import { createItem } from '../services/packingGenerator'
 import { formatDate } from '../utils/formatDate'
 import { groupByCategory } from '../utils/groupItems'
@@ -17,6 +18,8 @@ export default function TripDetailPage() {
   const [message, setMessage] = useState('')
   const [editingItem, setEditingItem] = useState(null)
   const trip = trips.find((candidate) => candidate.id === tripId)
+
+  usePageTitle(trip ? trip.destination : 'Trip not found')
 
   if (!trip) {
     return (
