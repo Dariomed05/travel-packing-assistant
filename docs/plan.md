@@ -196,6 +196,8 @@ Task 7. Test desktop/mobile layouts, run npm run build, capture screenshots, and
 
 - 2026-12-07, Page titles: A usePageTitle hook sets a descriptive document title on every route (the trip page uses the destination). Reason: screen reader users and browser tabs need a title that changes with the page; the hook is small and reusable.
 
+- 2026-12-07, Theme contrast fix: The primary colour was darkened from #1976d2 to #1565c0 and the secondary from #00897b to #00695c. Reason: a Lighthouse accessibility audit reported low contrast for text buttons on the page background; darker colours meet the 4.5:1 ratio.
+
 12. Completion Evidence
 
 (Desktop and mobile screenshots plus plan vs. final comparison to be added upon completion.)
