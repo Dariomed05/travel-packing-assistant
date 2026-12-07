@@ -44,7 +44,12 @@ export default function AddItemForm({ onAdd, existingItems }) {
         Add an item
       </Typography>
       <Box component="form" onSubmit={handleSubmit} noValidate aria-label="Add item">
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems="flex-start">
+        <Stack
+          direction="row"
+          spacing={2}
+          useFlexGap
+          sx={{ flexWrap: 'wrap', alignItems: 'flex-start' }}
+        >
           <TextField
             label="Item name"
             name="name"
@@ -55,7 +60,7 @@ export default function AddItemForm({ onAdd, existingItems }) {
             helperText={showError('name') ? errors.name : ' '}
             inputRef={nameInputRef}
             required
-            fullWidth
+            sx={{ flex: '1 1 220px' }}
           />
           <TextField
             label="Quantity"
@@ -68,7 +73,7 @@ export default function AddItemForm({ onAdd, existingItems }) {
             helperText={showError('quantity') ? errors.quantity : ' '}
             slotProps={{ htmlInput: { min: 1 } }}
             required
-            sx={{ minWidth: 110 }}
+            sx={{ width: 110 }}
           />
           <TextField
             select
@@ -94,4 +99,3 @@ export default function AddItemForm({ onAdd, existingItems }) {
       </Box>
     </Paper>
   )
-}
